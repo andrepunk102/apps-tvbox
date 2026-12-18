@@ -256,3 +256,116 @@
         <div class="option-info">
           <strong>3. TV Box comum (MXQ, Aquário, etc.)</strong>
           <span>Aparelhos que já têm Navegador / Chrome instalado</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Abra o <strong>Navegador</strong> (Chrome, Browser ou Globo azul) na sua TV Box.</li>
+          <li>Clique na barra de endereços lá em cima, digite exatamente o endereço abaixo e aperte <strong>Ir / Enter</strong>:</li>
+        </ol>
+        <div class="highlight-box">
+          <span class="highlight-value">is.gd/unitvandre</span>
+          <button class="copy-btn" type="button" onclick="copyText('is.gd/unitvandre', this)">Copiar</button>
+        </div>
+        <ol start="3">
+          <li>Na tela que abrir, aperte <strong>OK</strong> no botão verde gigante <strong>BAIXAR UNITV</strong>.</li>
+          <li>Quando concluir o download, abra o arquivo na pasta <strong>Downloads</strong> (ou no gerenciador de arquivos).</li>
+          <li>Se pedir permissão de fontes desconhecidas, ative a opção, volte e clique em <strong>Instalar</strong>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Opção 4: Celular Android (Versão Mobile) -->
+    <div class="option-card">
+      <button class="option-btn" type="button" onclick="toggleCard(this)">
+        <div class="option-info">
+          <strong>4. Celular ou Tablet Android</strong>
+          <span>Versão feita para tela sensível ao toque</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Toque no botão abaixo para baixar a <strong>versão de celular</strong>:</li>
+        </ol>
+        <a class="dl-btn" href="https://github.com/andrepunk102/apps-tvbox/releases/latest/download/unitvcelular.apk">
+          BAIXAR UNITV CELULAR (.APK)
+        </a>
+        <ol start="2" style="margin-top:14px;">
+          <li>Abra o arquivo baixado, permita a instalação de fontes desconhecidas se o celular pedir e clique em <strong>Instalar</strong>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Opção 5: Pendrive / Send Files to TV (Versão TV) -->
+    <div class="option-card">
+      <button class="option-btn" type="button" onclick="toggleCard(this)">
+        <div class="option-info">
+          <strong>5. TV Box sem navegador (Pendrive / Enviar do Celular)</strong>
+          <span>Baixe a versão de TV no celular para transferir para a TV Box</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Toque abaixo para baixar a <strong>versão para TV Box</strong> (não instale no celular):</li>
+        </ol>
+        <a class="dl-btn" href="https://github.com/andrepunk102/apps-tvbox/releases/latest/download/unitv.apk">
+          BAIXAR UNITV PARA TV (.APK)
+        </a>
+        <ol start="2" style="margin-top:14px;">
+          <li>Copie o arquivo para um <strong>pendrive</strong> ou envie para a TV Box usando o app <strong>Send Files to TV</strong> e instale lá.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="footer-help">
+      <p>Travou em algum passo ou precisa ativar seu acesso?</p>
+      <a class="whats-btn" href="https://wa.me/5543988439069?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20instalar%20o%20UniTV.">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function toggleCard(btn) {
+      var card = btn.parentElement;
+      var wasOpen = card.classList.contains('open');
+      var all = document.querySelectorAll('.option-card');
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove('open');
+      }
+      if (!wasOpen) {
+        card.classList.add('open');
+      }
+    }
+
+    function copyText(text, btn) {
+      function done() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+  </script>
+</body>
+</html>
