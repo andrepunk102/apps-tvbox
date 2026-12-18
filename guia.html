@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Instalação UniTV — André Recargas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background-color: #0b1220;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #94a3b8;
+      margin: 0;
+    }
+    .option-card {
+      background: #131f36;
+      border: 1px solid #22355a;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .option-card.open {
+      border-color: #38bdf8;
+    }
+    .option-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      gap: 12px;
+    }
+    .option-info strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .option-info span {
+      display: block;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .chevron {
+      font-size: 18px;
+      color: #38bdf8;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .option-card.open .chevron {
+      transform: rotate(180deg);
+    }
+    .option-body {
+      display: none;
+      padding: 0 16px 18px;
+      border-top: 1px solid #1e3154;
+    }
+    .option-card.open .option-body {
+      display: block;
+    }
+    ol {
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+      color: #e2e8f0;
+    }
+    .highlight-box {
+      background: #0b1220;
+      border: 1.5px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .highlight-value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: #1e3a5f;
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn.copied {
+      background: #25d366;
+      color: #062112;
+    }
+    .tip {
+      background: rgba(250, 204, 21, 0.1);
+      border-left: 3px solid #facc15;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #fef08a;
+      margin-top: 12px;
+    }
+    .dl-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #38bdf8;
+      color: #082f49;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    .footer-help {
+      margin-top: 26px;
+      background: #131f36;
+      border: 1px solid #22355a;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .footer-help p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .whats-btn {
+      display: block;
+      width: 100%;
+      background: #25d366;
+      color: #062112;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">André Recargas</div>
+      <h1>Como instalar o UniTV</h1>
+      <p class="subtitle">Toque na opção parecida com o seu aparelho:</p>
+    </header>
+
+    <!-- Opção 1: Android TV / Google TV / Mi Stick / Chromecast -->
+    <div class="option-card">
+      <button class="option-btn" type="button" onclick="toggleCard(this)">
+        <div class="option-info">
+          <strong>1. Android TV, Google TV ou Mi Stick</strong>
+          <span>Aparelhos que têm a loja Google Play Store</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Abra a <strong>Google Play Store</strong> na sua TV ou TV Box.</li>
+          <li>Pesquise e instale o app <strong>Downloader</strong> (ícone laranja, da AFTVnews).</li>
+          <li>Abra o Downloader e clique em <strong>Permitir</strong> quando pedir acesso aos arquivos.</li>
+          <li>Na barra de endereço do Downloader, digite o código abaixo e aperte <strong>Go</strong>:</li>
+        </ol>
+        <div class="highlight-box">
+          <span class="highlight-value">3856404</span>
+          <button class="copy-btn" type="button" onclick="copyText('3856404', this)">Copiar</button>
+        </div>
+        <ol start="5">
+          <li>Aguarde o download terminar. Se o aparelho pedir permissão para instalar apps desconhecidos, clique em <strong>Configurações</strong>, ative a chave do <strong>Downloader</strong> e volte.</li>
+          <li>Clique em <strong>Instalar</strong> e depois em <strong>Abrir</strong>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Opção 2: Amazon Fire TV Stick -->
+    <div class="option-card">
+      <button class="option-btn" type="button" onclick="toggleCard(this)">
+        <div class="option-info">
+          <strong>2. Amazon Fire TV Stick</strong>
+          <span>Controle da Amazon com botão Alexa</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Na tela inicial, vá na lupa (<strong>Buscar</strong>), pesquise por <strong>Downloader</strong> (ícone laranja) e instale.</li>
+          <li>Vá em <strong>Configurações</strong> (engrenagem) → <strong>Meu Fire TV</strong> → <strong>Opções para desenvolvedores</strong>.</li>
+          <li>Em <strong>Instalar aplicativos desconhecidos</strong>, marque o <strong>Downloader</strong> como <strong>ATIVADO</strong>.</li>
+          <li>Volte, abra o <strong>Downloader</strong>, digite o código abaixo e clique em <strong>Go</strong>:</li>
+        </ol>
+        <div class="highlight-box">
+          <span class="highlight-value">3856404</span>
+          <button class="copy-btn" type="button" onclick="copyText('3856404', this)">Copiar</button>
+        </div>
+        <ol start="5">
+          <li>Ao terminar o download, clique em <strong>Instalar</strong> e depois em <strong>Abrir</strong>.</li>
+        </ol>
+        <div class="tip">
+          <strong>Não encontrou "Opções para desenvolvedores"?</strong> Entre em <strong>Meu Fire TV → Informações</strong> e aperte o botão central (OK) <strong>7 vezes seguidas</strong> em cima do nome do Fire Stick para liberar o menu.
+        </div>
+      </div>
+    </div>
+
+    <!-- Opção 3: TV Box comum com Navegador -->
+    <div class="option-card">
+      <button class="option-btn" type="button" onclick="toggleCard(this)">
+        <div class="option-info">
+          <strong>3. TV Box comum (MXQ, Aquário, etc.)</strong>
+          <span>Aparelhos que já têm Navegador / Chrome instalado</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Abra o <strong>Navegador</strong> (Chrome, Browser ou Globo azul) na sua TV Box.</li>
+          <li>Clique na barra de endereços lá em cima, digite exatamente o endereço abaixo e aperte <strong>Ir / Enter</strong>:</li>
+        </ol>
+        <div class="highlight-box">
+          <span class="highlight-value">is.gd/unitvandre</span>
+          <button class="copy-btn" type="button" onclick="copyText('is.gd/unitvandre', this)">Copiar</button>
+        </div>
+        <ol start="3">
+          <li>Na tela que abrir, aperte <strong>OK</strong> no botão verde gigante <strong>BAIXAR UNITV</strong>.</li>
+          <li>Quando concluir o download, abra o arquivo na pasta <strong>Downloads</strong> (ou no gerenciador de arquivos).</li>
+          <li>Se pedir permissão de fontes desconhecidas, ative a opção, volte e clique em <strong>Instalar</strong>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Opção 4: Celular Android ou enviar por Pendrive / Send Files to TV -->
+    <div class="option-card">
+      <button class="option-btn" type="button" onclick="toggleCard(this)">
+        <div class="option-info">
+          <strong>4. Baixar direto no Celular (ou Pendrive)</strong>
+          <span>Para assistir no celular Android ou transferir para a TV</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="option-body">
+        <ol>
+          <li>Toque no botão abaixo para baixar o instalador direto no seu celular Android:</li>
+        </ol>
+        <a class="dl-btn" href="https://github.com/andrepunk102/apps-tvbox/releases/latest/download/unitv.apk">
+          BAIXAR UNITV (.APK)
+        </a>
+        <ol start="2" style="margin-top:14px;">
+          <li>Para usar no celular, basta abrir o arquivo baixado e clicar em <strong>Instalar</strong>.</li>
+          <li>Se quiser mandar para uma TV Box travada, copie o arquivo para um <strong>pendrive</strong> ou envie usando o app <strong>Send Files to TV</strong>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="footer-help">
+      <p>Travou em algum passo ou precisa ativar seu acesso?</p>
+      <a class="whats-btn" href="https://wa.me/5543988439069?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20instalar%20o%20UniTV.">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function toggleCard(btn) {
+      var card = btn.parentElement;
+      var wasOpen = card.classList.contains('open');
+      var all = document.querySelectorAll('.option-card');
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove('open');
+      }
+      if (!wasOpen) {
+        card.classList.add('open');
+      }
+    }
+
+    function copyText(text, btn) {
+      function done() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+  </script>
+</body>
+</html>
